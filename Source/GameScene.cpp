@@ -5,16 +5,17 @@ using namespace ax;
 
 static int s_sceneID = 1000;
 
-// Print useful error message instead of segfaulting when files are not there.
-static void problemLoading(const char* filename)
+ax::Scene* GameScene::createScene()
 {
-    printf("Error while loading: %s\n", filename);
-    printf(
-        "Depending on how you compiled you might have to add 'Content/' in front of filenames in "
-        "MainScene.cpp\n");
+    auto scene = Scene::create();
+
+    auto layer = GameScene::create();
+
+    scene->addChild(layer);
+
+    return scene;
 }
 
-// on "init" you need to initialize your instance
 bool GameScene::init()
 {
     //////////////////////////////
@@ -29,9 +30,13 @@ bool GameScene::init()
     auto safeArea    = _director->getSafeAreaRect();
     auto safeOrigin  = safeArea.origin;
 
+    auto backgroundSprite = Sprite::create("background.png");
+    backgroundSprite->setPosition(Point(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y));
+
+    this->addChild(backgroundSprite);
+
     return true;
 }
-
 
 GameScene::GameScene()
 {

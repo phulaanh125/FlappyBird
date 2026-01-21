@@ -7,8 +7,6 @@ using namespace ax;
 
 static int s_sceneID = 1001;
 
-
-
 bool MainMenuScene::init()
 {
     if (!Scene::init())
@@ -21,14 +19,32 @@ bool MainMenuScene::init()
     auto safeArea    = _director->getSafeAreaRect();
     auto safeOrigin  = safeArea.origin;
 
+    auto backgroundSprite = Sprite::create("main_screen.jpg");
+    backgroundSprite->setPosition(Point(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y));
 
+    auto titleSprite = Sprite::create("title.png");
+    titleSprite->setPosition(Point(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y + 200));
 
-  auto backgroundSprite = Sprite::create("main_screen.jpg");
+    auto playBtn = MenuItemImage::create("playBtn-normal.png", "playBtn-clicked.png",
+                                         AX_CALLBACK_1(MainMenuScene::goToGameScene, this));
+    playBtn->setPosition(Point(visibleSize.width / 2 + origin.x, visibleSize.height / 4 + origin.y));
+    playBtn->setScale(0.75);
 
- backgroundSprite->setPosition(Point(visibleSize.width / 2 + origin.x, visibleSize.height / 2 + origin.y));
-this->addChild(backgroundSprite);
-  
+    auto menu = Menu::create(playBtn, nullptr);
+    menu->setPosition(Point::ZERO);
+
+    this->addChild(titleSprite, 1);
+    this->addChild(backgroundSprite);
+    this->addChild(menu, 1);
+
     return true;
+}
+
+void MainMenuScene::goToGameScene(ax::Object* sender)
+{
+    // auto gameScene = utils::createInstance<GameScene>();
+    auto gameScene = GameScene::createScene();
+    Director::getInstance()->replaceScene(TransitionFade::create(TRANSITION_TIME, gameScene));
 }
 
 MainMenuScene::MainMenuScene()

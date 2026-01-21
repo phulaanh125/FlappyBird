@@ -17,9 +17,6 @@ class MainMenuScene : public ax::Scene
 
 public:
     bool init() override;
- 
-
-    
 
     MainMenuScene();
     ~MainMenuScene() override;
@@ -31,6 +28,6 @@ private:
     ax::EventListenerMouse* _mouseListener          = nullptr;
     int _sceneID                                    = 0;
 
-
-  
+    // void goToGameScene(ax::Reference* sender);
+    void goToGameScene(ax::Object* sender);
 };
